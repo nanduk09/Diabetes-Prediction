@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Result</title>
+  <link href='https://fonts.googleapis.com/css?family=Pacifico' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Arimo' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Hind:300' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300' rel='stylesheet' type='text/css'>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    @import url(https://fonts.googleapis.com/css?family=Open+Sans);
+
+    body { 
+      width: 100%;
+      font-family: 'Open Sans', sans-serif;
+      color: #fff;
+      font-size: 18px;
+      text-align:center;
+      letter-spacing:1.2px;
+      background-image: url("../static/wall.jpg");
+      background-size: cover;
+      background-position: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .result-container {
+      margin: 50px auto;
+      padding: 40px;
+      max-width: 600px;
+      background: rgba(0,0,0,0.7);
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+
+    h1 {
+      text-transform: uppercase;
+      font-size: 40px;
+      text-shadow: 2px 2px 4px black;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .prediction {
+      font-size: 28px;
+      margin-top: 20px;
+      text-shadow: 1px 1px 2px black;
+    }
+
+    .description {
+      font-size: 18px;
+      margin-top: 12px;
+      font-style: italic;
+      font-weight: bold;
+    }
+
+    .normal { color: #00ff7f; }   /* Green */
+    .level1 { color: #ffdd57; }   /* Yellow */
+    .level2 { color: #ff4444; }   /* Red */
+
+    .btn {
+      display: inline-block;
+      padding: 15px 25px;
+      font-size: 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      margin-top: 25px;
+      background: linear-gradient(to right, #6eb6de, #4a77d4);
+      color: #fff;
+      text-shadow: 1px 1px 1px rgba(0,0,0,0.4);
+      transition: all 0.3s ease-in-out;
+    }
+
+    .btn:hover { 
+      background: linear-gradient(to right, #4a77d4, #6eb6de);
+      transform: scale(1.05);
+    }
+
+    footer {
+      margin-top: 50px;
+      font-size: 16px;
+      color: #fff;
+      text-shadow: 1px 1px 2px black;
+    }
+
+    @media (max-width: 650px) {
+      .result-container { padding: 25px; margin: 30px auto; }
+      h1 { font-size: 32px; }
+      .prediction { font-size: 22px; }
+      .description { font-size: 16px; }
+      .btn { padding: 12px 20px; font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="result-container">
+    <h1>"Result"</h1>
+    <div class="prediction">
+      {% if stage == "Level-0" %}
+        Prediction: <strong class="normal">"Non-Diabetic"</strong><br>
+        Stage: <span class="normal">"Normal"</span>
+        <div class="description normal">"Maintain a healthy lifestyle ✅"</div>
+      {% elif stage == "Level-1" %}
+        Prediction: <strong class="level1">"Non-Diabetic"</strong><br>
+        Stage: <span class="level1">"Level-1"</span>
+        <div class="description level1">"At risk – take precautions ⚠️"</div>
+      {% elif stage == "Level-2" %}
+        Prediction: <strong class="level2">"Diabetic"</strong><br>
+        Stage: <span class="level2">"Level-2"</span>
+        <div class="description level2">"Requires medical attention 🚨"</div>
+      {% endif %}
+    </div>
+
+    <form action="{{ url_for('home') }}">
+      <button type="submit" class="btn">Try Again</button>
+    </form>
+  </div>
+  <footer>Made with ❤️ </footer>
+</body>
+</html>

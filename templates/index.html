@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Diabetes Predictor</title>
+  <link href='https://fonts.googleapis.com/css?family=Pacifico' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Arimo' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Hind:300' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300' rel='stylesheet' type='text/css'>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    @import url(https://fonts.googleapis.com/css?family=Open+Sans);
+
+    body { 
+      width: 100%;
+      font-family: 'Open Sans', sans-serif;
+      color: #fdfbfb;
+      font-size: 18px;
+      text-align:center;
+      letter-spacing:1.2px;
+      background-image: url("../static/wall.jpg");
+      background-size: cover;
+      background-position: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      text-align: center;
+      color: white;
+      text-transform: uppercase;
+      font-size: 40px;
+      text-shadow: 2px 2px 4px black;
+      font-family: Arial, Helvetica, sans-serif;
+      margin-top: 40px;
+    }
+
+    .login {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 30px auto 50px;
+      max-width: 600px;
+      width: 90%;
+      background: rgba(0,0,0,0.6);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .login form {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      gap: 15px;
+    }
+
+    input { 
+      width: 100%;
+      padding: 15px;
+      font-size: 16px;
+      color: #fff;
+      background: rgba(0,0,0,0.7);
+      border: 3px solid greenyellow;
+      border-radius: 20px;
+      outline: none;
+      box-shadow: inset 0 -5px 45px rgba(100,100,100,0.2), 0 1px 1px rgba(255,255,255,0.2);
+      transition: all 0.3s ease-in-out;
+    }
+
+    input:hover {
+      background: rgba(0,0,0,1);
+      border: 3px solid #00ff88;
+      box-shadow: 0 0 12px #00ff88, inset 0 -5px 45px rgba(100,100,100,0.4);
+      transform: scale(1.02);
+    }
+
+    input:focus {
+      box-shadow: inset 0 -5px 45px rgba(100,100,100,0.4), 0 1px 1px rgba(255,255,255,0.2), 0 0 12px #00ff88;
+      border-color: #00ff88;
+    }
+
+    .btn { 
+      padding: 15px;
+      font-size: 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      width: 50%;
+      margin: 20px auto 0;
+      background: linear-gradient(to right, #6eb6de, #4a77d4);
+      color: #fff;
+      text-shadow: 1px 1px 1px rgba(0,0,0,0.4);
+      transition: all 0.3s ease-in-out;
+    }
+
+    .btn:hover { 
+      background: linear-gradient(to right, #4a77d4, #6eb6de);
+      transform: scale(1.05);
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 16px;
+      color: #fff;
+      text-shadow: 1px 1px 2px black;
+    }
+
+    @media (max-width: 650px) {
+      .login { padding: 20px; }
+      input { font-size: 14px; padding: 12px; }
+      .btn { width: 70%; font-size: 16px; padding: 12px; }
+      h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+
+<body>
+  <h1> Diabetes Predictor </h1>
+  <div class="login">
+    <form action="{{ url_for('predict') }}" method="post" onsubmit="return validateForm()">
+      <input type="number" name="pregnancies" placeholder="Number of Pregnancies eg. 0" min="0" required>
+      <input type="number" name="glucose" placeholder="Glucose (mg/dL) eg. 80" min="0" required>
+      <input type="number" name="bloodpressure" placeholder="Blood Pressure (mmHg) eg. 80" min="0" required>
+      <input type="number" name="skinthickness" placeholder="Skin Thickness (mm) eg. 20" min="0" required>
+      <input type="number" name="insulin" placeholder="Insulin Level (IU/mL) eg. 80" min="0" required>
+      <input type="number" step="0.1" name="bmi" placeholder="Body Mass Index (kg/m²) eg. 23.1" min="0" required>
+      <input type="number" step="0.01" name="dpf" placeholder="Diabetes Pedigree Function eg. 0.52" min="0" required>
+      <input type="number" name="age" placeholder="Age (years) eg. 34" min="0" required>
+      <button type="submit" class="btn">Predict</button>
+    </form>
+  </div>
+  <footer>Made with ❤️ </footer>
+
+  <script>
+    function validateForm() {
+      const inputs = document.querySelectorAll('input');
+      for (let input of inputs) {
+        if (input.value === "" || isNaN(input.value) || Number(input.value) < 0) {
+          alert("Please enter valid non-negative numbers for all fields.");
+          return false;
+        }
+      }
+      return true;
+    }
+  </script>
+</body>
+</html>
